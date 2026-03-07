@@ -19,4 +19,7 @@ public interface SalleService {
     List<Salle> getPaginatedRooms(int page, int size);
 
     int getTotalPages(int pageSize);
+
+    long countRooms()
+    ;
 }

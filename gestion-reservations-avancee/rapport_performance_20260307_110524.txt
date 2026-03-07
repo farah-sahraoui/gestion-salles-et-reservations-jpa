@@ -1,0 +1,72 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                 RAPPORT D'ANALYSE DES PERFORMANCES                 ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║ Date : 07/03/2026 11:05:24                                         ║
+║ Contexte : Application de gestion de réservations                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+──────────────────────────────────────────────────────────────────────────────────────────────────
+│ Test                           │ Temps(ms) │ Requêtes │ Entités  │ Cache hits │ Cache miss │
+──────────────────────────────────────────────────────────────────────────────────────────────────
+│ Pagination des résultats       │ 5        │ 0        │ 0        │ 0        │ 0        │
+│ Recherche de disponibilité     │ 7        │ 0        │ 0        │ 0        │ 0        │
+│ Accès répétés avec cache       │ 30       │ 0        │ 0        │ 0        │ 0        │
+│ Chargement avec relations      │ 7        │ 0        │ 0        │ 0        │ 0        │
+│ Filtrage multicritères         │ 3        │ 0        │ 0        │ 0        │ 0        │
+│ Agrégation de données          │ 17       │ 0        │ 0        │ 0        │ 0        │
+──────────────────────────────────────────────────────────────────────────────────────────────────
+
+┌──────────────────────────────────────────────────┐
+│           ANALYSE DÉTAILLÉE DES RÉSULTATS           │
+├──────────────────────────────────────────────────┤
+│ Pagination des résultats:                        │
+│   • Temps d'exécution :                           5 ms │
+│   • Requêtes SQL :                                 0 │
+│   • Entités chargées :                               0 │
+│   • Ratio de cache :                             0.0% │
+│   • Taille résultat :                   12 élément(s) │
+├──────────────────────────────────────────────────┤
+│ Recherche de disponibilité:                      │
+│   • Temps d'exécution :                           7 ms │
+│   • Requêtes SQL :                                 0 │
+│   • Entités chargées :                               0 │
+│   • Ratio de cache :                             0.0% │
+│   • Taille résultat :                   12 élément(s) │
+├──────────────────────────────────────────────────┤
+│ Accès répétés avec cache:                        │
+│   • Temps d'exécution :                          30 ms │
+│   • Requêtes SQL :                                 0 │
+│   • Entités chargées :                               0 │
+│   • Ratio de cache :                             0.0% │
+│   • Taille résultat :                    1 élément(s) │
+├──────────────────────────────────────────────────┤
+│ Chargement avec relations:                       │
+│   • Temps d'exécution :                           7 ms │
+│   • Requêtes SQL :                                 0 │
+│   • Entités chargées :                               0 │
+│   • Ratio de cache :                             0.0% │
+│   • Taille résultat :                   51 élément(s) │
+├──────────────────────────────────────────────────┤
+│ Filtrage multicritères:                          │
+│   • Temps d'exécution :                           3 ms │
+│   • Requêtes SQL :                                 0 │
+│   • Entités chargées :                               0 │
+│   • Ratio de cache :                             0.0% │
+│   • Taille résultat :                    4 élément(s) │
+├──────────────────────────────────────────────────┤
+│ Agrégation de données:                           │
+│   • Temps d'exécution :                          17 ms │
+│   • Requêtes SQL :                                 0 │
+│   • Entités chargées :                               0 │
+│   • Ratio de cache :                             0.0% │
+│   • Taille résultat :                    3 élément(s) │
+├──────────────────────────────────────────────────┤
+│                 RECOMMANDATIONS                  │
+├──────────────────────────────────────────────────┤
+│ ✓ Cache : Bonne efficacité détectée              │
+│ ✓ Requêtes : Performance satisfaisante           │
+│ • RECOMMANDATIONS GÉNÉRALES :                     │
+│   - Mettre en place un monitoring continu         │
+│   - Planifier des analyses régulières             │
+│   - Documenter les évolutions de performance      │
+└──────────────────────────────────────────────────┘

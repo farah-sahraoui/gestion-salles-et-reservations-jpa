@@ -2,104 +2,69 @@ package com.example.util;
 
 import java.util.List;
 
-/**
- * Classe générique permettant de gérer les résultats paginés.
- * Elle contient les éléments de la page actuelle ainsi que les informations
- * nécessaires pour naviguer entre les pages.
- */
 public class PaginationResult<T> {
 
-    private List<T> elements;
-    private int numeroPage;
-    private int taillePage;
-    private int nombreTotalPages;
-    private long nombreTotalElements;
+    private List<T> items;
+    private int currentPage;
+    private int pageSize;
+    private long totalItems;
+    private int totalPages;
 
-    /**
-     * Constructeur principal.
-     */
-    public PaginationResult(List<T> elements,
-                            int numeroPage,
-                            int taillePage,
-                            long nombreTotalElements) {
-
-        this.elements = elements;
-        this.numeroPage = numeroPage;
-        this.taillePage = taillePage;
-        this.nombreTotalElements = nombreTotalElements;
-
-        calculerTotalPages();
+    public PaginationResult(List<T> items, int currentPage, int pageSize, long totalItems) {
+        this.items = items;
+        this.currentPage = currentPage;
+        this.pageSize = pageSize;
+        this.totalItems = totalItems;
+        this.totalPages = (int) Math.ceil((double) totalItems / pageSize);
     }
 
-    /**
-     * Calcule automatiquement le nombre total de pages.
-     */
-    private void calculerTotalPages() {
-
-        if (taillePage == 0) {
-
-            this.nombreTotalPages = 0;
-
-        } else {
-
-            this.nombreTotalPages =
-                    (int) Math.ceil((double) nombreTotalElements / taillePage);
-        }
+    public List<T> getItems() {
+        return items;
     }
 
-    /**
-     * Retourne la liste des éléments de la page.
-     */
-    public List<T> getElements() {
-
-        return elements;
+    public int getCurrentPage() {
+        return currentPage;
     }
 
-    /**
-     * Retourne le numéro de la page actuelle.
-     */
-    public int getNumeroPage() {
-
-        return numeroPage;
+    public int getPageSize() {
+        return pageSize;
     }
 
-    /**
-     * Retourne la taille d'une page.
-     */
-    public int getTaillePage() {
-
-        return taillePage;
+    public long getTotalItems() {
+        return totalItems;
     }
 
-    /**
-     * Retourne le nombre total de pages.
-     */
-    public int getNombreTotalPages() {
-
-        return nombreTotalPages;
+    public int getTotalPages() {
+        return totalPages;
     }
 
-    /**
-     * Retourne le nombre total d'éléments.
-     */
-    public long getNombreTotalElements() {
-
-        return nombreTotalElements;
+    public boolean hasNext() {
+        return currentPage < totalPages;
     }
 
-    /**
-     * Vérifie s'il existe une page suivante.
-     */
-    public boolean existePageSuivante() {
-
-        return numeroPage < nombreTotalPages;
+    public boolean hasPrevious() {
+        return currentPage > 1;
     }
 
-    /**
-     * Vérifie s'il existe une page précédente.
-     */
-    public boolean existePagePrecedente() {
+    public boolean isEmpty() {
+        return items == null || items.isEmpty();
+    }
 
-        return numeroPage > 1;
+    public int getItemCount() {
+        return items != null ? items.size() : 0;
+    }
+
+    public int getFirstResult() {
+        return (currentPage - 1) * pageSize + 1;
+    }
+
+    public int getLastResult() {
+        int last = currentPage * pageSize;
+        return last > totalItems ? (int) totalItems : last;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Page %d/%d (%d éléments)", currentPage, totalPages, totalItems);
     }
 }

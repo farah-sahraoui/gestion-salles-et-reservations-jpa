@@ -5,71 +5,113 @@ import javax.validation.constraints.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Classe représentant un utilisateur du système de réservation.
- */
 @Entity
-@Table(name = "tbl_utilisateur")
+@Table(name = "utilisateurs")
+@Cacheable
 public class Utilisateur {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long utilisateurId;
+    private long id;
 
-    @NotBlank(message = "Veuillez renseigner le nom")
+    @NotBlank(message = "Le nom est obligatoire")
     @Column(nullable = false)
-    private String nomUtilisateur;
+    private String nom;
 
-    @NotBlank(message = "Veuillez renseigner le prénom")
+    @NotBlank(message = "Le prénom est obligatoire")
     @Column(nullable = false)
-    private String prenomUtilisateur;
+    private String prenom;
 
-    @NotBlank(message = "L'adresse email est requise")
-    @Email(message = "Adresse email non valide")
+    @NotBlank(message = "L'email est obligatoire")
+    @Email(message = "Format d'email invalide")
     @Column(unique = true, nullable = false)
-    private String emailUtilisateur;
+    private String email;
+
+    @Column(name = "telephone")
+    private String telephone;
+
+    @Column(name = "departement")
+    private String departement;
 
     @OneToMany(mappedBy = "utilisateur", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Reservation> listeReservations = new ArrayList<>();
+    private List<Reservation> reservations = new ArrayList<>();
+
+    @Version
+    private Long version;
 
     public Utilisateur() {
     }
 
-    public Utilisateur(String nomUtilisateur, String prenomUtilisateur, String emailUtilisateur) {
-        this.nomUtilisateur = nomUtilisateur;
-        this.prenomUtilisateur = prenomUtilisateur;
-        this.emailUtilisateur = emailUtilisateur;
+    public Utilisateur(String nom, String prenom, String email) {
+        this.nom = nom;
+        this.prenom = prenom;
+        this.email = email;
     }
 
-    public Long getUtilisateurId() {
-        return utilisateurId;
+    public long getId() {
+        return id;
     }
 
-    public String getNomUtilisateur() {
-        return nomUtilisateur;
+    public void setId(long id) {
+        this.id = id;
     }
 
-    public void setNomUtilisateur(String nomUtilisateur) {
-        this.nomUtilisateur = nomUtilisateur;
+    public String getNom() {
+        return nom;
     }
 
-    public String getPrenomUtilisateur() {
-        return prenomUtilisateur;
+    public void setNom(String nom) {
+        this.nom = nom;
     }
 
-    public void setPrenomUtilisateur(String prenomUtilisateur) {
-        this.prenomUtilisateur = prenomUtilisateur;
+    public String getPrenom() {
+        return prenom;
     }
 
-    public String getEmailUtilisateur() {
-        return emailUtilisateur;
+    public void setPrenom(String prenom) {
+        this.prenom = prenom;
     }
 
-    public void setEmailUtilisateur(String emailUtilisateur) {
-        this.emailUtilisateur = emailUtilisateur;
+    public String getEmail() {
+        return email;
     }
 
-    public List<Reservation> getListeReservations() {
-        return listeReservations;
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getTelephone() {
+        return telephone;
+    }
+
+    public void setTelephone(String telephone) {
+        this.telephone = telephone;
+    }
+
+    public String getDepartement() {
+        return departement;
+    }
+
+    public void setDepartement(String departement) {
+        this.departement = departement;
+    }
+
+    public List<Reservation> getReservations() {
+        return reservations;
+    }
+
+    public void setReservations(List<Reservation> reservations) {
+        this.reservations = reservations;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
+
+    public void addReservation(Reservation reservation) {
     }
 }
+
